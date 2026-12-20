@@ -1,7 +1,7 @@
 {
   "name": "GEMBIRA — SD Negeri 1 Godegan",
   "short_name": "GEMBIRA",
-  "description": "Sistem Pencatatan Perilaku Siswa SDN 1 Godegan",
+  "description": "Godegan e-Monitoring: Behavior, Integrity, Records, and Achievement — SD Negeri 1 Godegan",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

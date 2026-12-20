@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
 <meta name="theme-color" content="#166534" />
-<meta name="description" content="GEMBIRA - Sistem Pencatatan Perilaku Siswa SDN 1 Godegan" />
+<meta name="description" content="GEMBIRA — Godegan e-Monitoring: Behavior, Integrity, Records, and Achievement (SD Negeri 1 Godegan)" />
 <meta name="color-scheme" content="light" />
 <meta name="format-detection" content="telephone=no,email=no,address=no" />
 <title>GEMBIRA - SDN 1 Godegan</title>
@@ -602,6 +602,21 @@ img,canvas{max-width:100%}
   .app-header h1,.app-header .hdr-brand h1{font-size:.86rem!important}
   .nav-item{font-size:.6rem!important}
 }
+
+/* ========== TENTANG APLIKASI MODAL ========== */
+.about-overlay{position:fixed;inset:0;z-index:10030;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .18s ease}
+.about-box{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.28);border:1px solid #e2e8f0;overflow-x:hidden}
+.about-hdr{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #eab308}
+.about-hdr img{width:42px;height:42px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;flex-shrink:0}
+.about-hdr h3{margin:0;font-size:1rem;font-weight:800;line-height:1.25}
+.about-hdr p{margin:2px 0 0;font-size:.73rem;opacity:.88;line-height:1.3}
+.about-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.about-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.about-item strong{display:block;font-size:.82rem;color:#14532d;margin-bottom:3px}
+.about-item p{margin:0;font-size:.76rem;color:#475569;line-height:1.45}
+.about-close{width:100%;margin-top:4px;padding:10px 14px;border:none;border-radius:10px;background:#166534;color:#fff;font-weight:700;font-size:.86rem;cursor:pointer}
+.about-close:hover{background:#14532d}
+.login-links-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px}
 </style>
 </head>
 <body>
@@ -613,7 +628,37 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.5';
+const APP_VER = 'v1.7';
+
+function openAboutModalGbr() {
+  const old = document.getElementById('sdgAboutOverlay');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = 'sdgAboutOverlay';
+  ov.className = 'about-overlay';
+  ov.innerHTML = `
+    <div class="about-box" role="dialog" aria-modal="true" aria-label="Tentang Aplikasi">
+      <div class="about-hdr">
+        <img src="./logo-sekolah.png" alt="Logo SDN 1 Godegan" />
+        <div style="min-width:0">
+          <h3>GEMBIRA</h3>
+          <p>Godegan e-Monitoring: Behavior, Integrity, Records, and Achievement</p>
+        </div>
+      </div>
+      <div class="about-body">
+        <div class="about-item">
+          <strong>Tentang Aplikasi</strong>
+          <p>Aplikasi pemantauan dan pencatatan perilaku, integritas, serta capaian positif siswa SD Negeri 1 Godegan secara cepat dan terukur. Membantu guru mendokumentasikan catatan perilaku positif maupun pembinaan secara objektif, melihat tren perkembangan per siswa atau per kelas, serta mencetak rekap resmi sekolah sebagai bahan tindak lanjut bersama orang tua.</p>
+        </div>
+        <div style="text-align:center;font-size:.73rem;color:#64748b;font-weight:600;padding-top:2px">SD Negeri 1 Godegan · Srandakan, Bantul · Versi ${APP_VER}</div>
+        <button type="button" class="about-close" id="btnCloseAboutModal">Tutup</button>
+      </div>
+    </div>`;
+  ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
+  ov.querySelector('#btnCloseAboutModal').addEventListener('click', () => ov.remove());
+  document.body.appendChild(ov);
+}
+
 const API_BASE = 'https://script.google.com/macros/s/AKfycbwLO1-b90arkPSvm2Ip72rdBYdmXWfaVjucuxuPGWURovQkhwVXksNGC4Orl3VmzNwQ/exec';
 const LOGO_URL = './logo-sekolah.png';
 const CACHE_TTL = 300_000;
@@ -1125,7 +1170,7 @@ class App {
           <div class="lg-logo-box">${this._logoMarkup()}</div>
           <div>
             <h1 class="lg-brand-title">GEMBIRA</h1>
-            <p class="lg-brand-sub">Godegan e-Monitoring Behavior Integrity Record<br>SD Negeri 1 Godegan · Srandakan, Bantul</p>
+            <p class="lg-brand-sub">Godegan e-Monitoring: Behavior, Integrity, Records, and Achievement<br>SD Negeri 1 Godegan · Srandakan, Bantul</p>
           </div>
           <div class="lg-feats">
             <div class="lg-feat"><span class="material-symbols-outlined">edit_square</span><span>Catat perilaku positif &amp; pembinaan dengan cepat</span></div>
@@ -1148,10 +1193,14 @@ class App {
             <h3><span class="material-symbols-outlined" style="font-size:18px">offline_pin</span> Aman &amp; Tersimpan Lokal</h3>
             <p>Sesi dan daftar siswa tersimpan di perangkat agar tetap cepat dibuka saat jaringan melambat.</p>
           </div>
-          <div style="text-align:center;margin-top:2px">
+          <div class="login-links-row">
             <button type="button" id="btnOpenAdminLogin" class="adm-login-link">
               <span class="material-symbols-outlined" style="font-size:15px">admin_panel_settings</span>
               <span>Akses Admin</span>
+            </button>
+            <button type="button" id="btnOpenAboutGbr" class="adm-login-link">
+              <span class="material-symbols-outlined" style="font-size:15px">info</span>
+              <span>Tentang Aplikasi</span>
             </button>
           </div>
           <div style="text-align:center;font-size:.72rem;color:#94a3b8;font-weight:600;letter-spacing:.02em">GEMBIRA ${APP_VER} · SDN 1 Godegan</div>
@@ -1166,6 +1215,7 @@ class App {
     };
     setTimeout(clearIfAutofilled, 60); setTimeout(clearIfAutofilled, 250); setTimeout(clearIfAutofilled, 600);
     $('#btnLogin').onclick = () => this._handleLogin();
+    const aboutBtn = $('#btnOpenAboutGbr'); if (aboutBtn) aboutBtn.onclick = () => openAboutModalGbr();
     const admLoginBtn = $('#btnOpenAdminLogin'); if (admLoginBtn) admLoginBtn.onclick = () => this.showAdminModal();
     idInp.addEventListener('keypress', e => { if (e.key === 'Enter') pinInp.focus(); });
     pinInp.addEventListener('keypress', e => { if (e.key === 'Enter') this._handleLogin(); });
