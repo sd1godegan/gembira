@@ -642,7 +642,7 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.13';
+const APP_VER = 'v1.14';
 
 
 function gbrConfirmModal(title, message, okLabel = 'Ya, Lanjutkan') {
@@ -683,7 +683,7 @@ function openAboutModalGbr() {
   ov.innerHTML = `
     <div class="about-box" role="dialog" aria-modal="true" aria-label="Tentang Aplikasi">
       <div class="about-hdr">
-        <img src="./logo-gembira.png" alt="Logo SDN 1 Godegan" />
+        <img src="./logo-sekolah.png" alt="Logo SDN 1 Godegan" />
         <div style="min-width:0">
           <h3>GEMBIRA</h3>
           <p>Godegan e-Monitoring: Behavior, Integrity, Records, and Achievement</p>
@@ -704,7 +704,7 @@ function openAboutModalGbr() {
 }
 
 const API_BASE = 'https://script.google.com/macros/s/AKfycbwLO1-b90arkPSvm2Ip72rdBYdmXWfaVjucuxuPGWURovQkhwVXksNGC4Orl3VmzNwQ/exec';
-const LOGO_URL = './logo-gembira.png';
+const LOGO_URL = './logo-sekolah.png';
 const CACHE_TTL = 300_000;
 const FETCH_TIMEOUT = 25_000;
 const RETRY_DELAYS = [500, 1500];
@@ -1313,7 +1313,7 @@ class App {
       modal.innerHTML = `
         <header class="admin-topbar">
           <div class="brand">
-            <img src="./logo-gembira.png" alt="Logo" style="width:34px;height:34px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0" onerror="this.style.display='none'" />
+            <img src="./logo-sekolah.png" alt="Logo" style="width:34px;height:34px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex-shrink:0" onerror="this.style.display='none'" />
             <span>Panel Admin GEMBIRA<small>SD Negeri 1 Godegan · ${APP_VER}</small></span>
           </div>
           <button type="button" class="admin-back" id="admBackTop">
