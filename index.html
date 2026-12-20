@@ -631,6 +631,36 @@ img,canvas{max-width:100%}
 .kat-ind-inp{width:100%;min-height:52px;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:8px;font-size:.75rem;line-height:1.4;font-family:inherit;background:#fff;color:#334155;resize:vertical;box-sizing:border-box}
 .kat-check-row{display:flex;align-items:flex-start;gap:.45rem;font-size:.77rem;color:#334155;margin:.6rem 0 .5rem;cursor:pointer}
 .kat-check-row input{margin-top:.15rem;accent-color:#166534;width:16px;height:16px;flex-shrink:0}
+
+/* ========== FIX ADMIN KELOLA POIN MOBILE (v1.16) ========== */
+.kat-list{display:flex;flex-direction:column;gap:.75rem;max-height:none!important;overflow:visible!important;padding-right:0!important}
+.kat-card{flex:none!important;width:100%;box-sizing:border-box;overflow:visible!important;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:.8rem .85rem;display:flex;flex-direction:column;gap:.55rem}
+.kat-card-hdr{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.kat-def-wrap{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;color:#334155;flex-shrink:0}
+.kat-def-inp{width:76px;min-height:38px;padding:.35rem .5rem;border:1.5px solid #cbd5e1;border-radius:9px;font-size:.92rem;font-weight:800;text-align:center;background:#fff;color:#0f172a}
+.kat-ind-inp{width:100%;min-height:92px;padding:.6rem .7rem;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.82rem;line-height:1.5;font-family:inherit;background:#fff;color:#1e293b;resize:vertical;box-sizing:border-box}
+.admin-card{padding-bottom:calc(4.2rem + env(safe-area-inset-bottom))!important}
+@media(max-width:480px){
+  .kat-card-hdr{flex-direction:column;align-items:flex-start;gap:.4rem}
+  .kat-def-wrap{width:100%;justify-content:space-between;padding:.35rem .6rem;background:#fff;border:1px solid #e2e8f0;border-radius:9px}
+  .kat-def-inp{width:84px;min-height:36px}
+}
+
+/* ========== MOBILE UI POLISH & SAFE-AREA GUARD (v1.18) ========== */
+.admin-card{padding-bottom:calc(4.4rem + env(safe-area-inset-bottom))!important}
+.cs-options > *{flex-shrink:0}
+@media(max-width:480px){
+  .card,.admin-sec{padding:.95rem!important;margin-bottom:.85rem}
+  .laporan-control{gap:.7rem!important;padding:.95rem!important}
+  .laporan-control .btn-modern,.gbr-dp-trigger{min-height:44px}
+  .filter-period{gap:.55rem!important}
+  .stats-grid{gap:.6rem!important}
+  .stat-card{padding:.85rem .7rem!important}
+  .admin-sec h4{font-size:.82rem!important;margin-bottom:.6rem!important}
+  .kat-toolbar{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem}
+  .kat-toolbar > button{width:100%!important;min-height:42px;justify-content:center;font-size:.78rem!important;padding:.5rem .55rem!important}
+  .kat-check-row{font-size:.78rem;line-height:1.45;padding:.45rem .55rem;background:#f0fdf4;border:1px solid #dcfce7;border-radius:10px}
+}
 </style>
 </head>
 <body>
@@ -642,7 +672,7 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.15';
+const APP_VER = 'v1.19';
 
 
 function gbrConfirmModal(title, message, okLabel = 'Ya, Lanjutkan') {
@@ -1402,10 +1432,10 @@ class App {
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.3rem">
-          <button type="button" class="btn-adm-ghost" id="admLogoutBtn">Kunci Sesi Admin</button>
+          <button type="button" class="btn-adm-ghost" id="admLogoutBtn">Logout Admin</button>
           <span style="font-size:.72rem;color:#94a3b8">GEMBIRA ${APP_VER}</span>
         </div>`;
-      card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; renderLogin(); };
+      card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; modal.classList.remove('show'); if (typeof showToast === 'function') showToast('Sesi Admin telah keluar.', 'info'); };
 
       const katListEl = card.querySelector('#admKatList');
       const katSaveWrap = card.querySelector('#admKatSaveWrap');
@@ -1626,8 +1656,8 @@ class DashboardTab {
         <div class="chart-wrapper"><canvas id="classChart"></canvas></div>
       </div>
       <div class="ranking-grid">
-        <div class="ranking-card top"><div class="ranking-title"><span class="material-symbols-outlined">emoji_events</span> 🏆 5 Berprestasi</div><div id="topStudents"><div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span></div></div></div>
-        <div class="ranking-card bottom"><div class="ranking-title"><span class="material-symbols-outlined">warning</span> ⚠️ 5 Perlu Pendampingan</div><div id="bottomStudents"><div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span></div></div></div>
+        <div class="ranking-card top"><div class="ranking-title"><span class="material-symbols-outlined">emoji_events</span> 5 Berprestasi</div><div id="topStudents"><div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span></div></div></div>
+        <div class="ranking-card bottom"><div class="ranking-title"><span class="material-symbols-outlined">warning</span> 5 Perlu Pendampingan</div><div id="bottomStudents"><div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span></div></div></div>
       </div>
       <div class="activity-section">
         <div class="section-title"><span class="material-symbols-outlined" style="color:var(--primary)">schedule</span> Aktivitas Terbaru</div>
@@ -1675,8 +1705,8 @@ class DashboardTab {
     $('#sNegatif', this.el).textContent = d.totalNegatif || 0;
     $('#sCatatan', this.el).textContent = d.totalCatatan || 0;
     this._chart(d.kelas || [], d.positifPerKelas || [], d.negatifPerKelas || []);
-    this._ranking('topStudents', d.topStudents || []);
-    this._ranking('bottomStudents', d.bottomStudents || []);
+    this._ranking('topStudents', (d.topStudents || []).filter(s => Number(s.poin) > 0));
+    this._ranking('bottomStudents', (d.bottomStudents || []).filter(s => Number(s.poin) < 0));
     this._activities(d.recentActivities || []);
   }
   _chart(kelas, positif, negatif) {
