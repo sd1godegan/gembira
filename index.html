@@ -617,6 +617,20 @@ img,canvas{max-width:100%}
 .about-close{width:100%;margin-top:4px;padding:10px 14px;border:none;border-radius:10px;background:#166534;color:#fff;font-weight:700;font-size:.86rem;cursor:pointer}
 .about-close:hover{background:#14532d}
 .login-links-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+
+/* ========== ADMIN KELOLA POIN KATEGORI ========== */
+.kat-toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.65rem}
+.kat-list{display:flex;flex-direction:column;gap:.55rem;max-height:52vh;overflow-y:auto;padding-right:2px}
+.kat-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:.65rem .75rem;display:flex;flex-direction:column;gap:.4rem}
+.kat-card-hdr{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.kat-badge{font-size:.66rem;font-weight:800;padding:.18rem .5rem;border-radius:999px;letter-spacing:.02em}
+.kat-badge.pos{background:#dcfce7;color:#166534}
+.kat-badge.neg{background:#fee2e2;color:#991b1b}
+.kat-def-wrap{display:flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;color:#475569}
+.kat-def-inp{width:68px;padding:.35rem .45rem;border:1px solid #cbd5e1;border-radius:8px;font-size:.82rem;font-weight:700;text-align:center;background:#fff;color:#0f172a}
+.kat-ind-inp{width:100%;min-height:52px;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:8px;font-size:.75rem;line-height:1.4;font-family:inherit;background:#fff;color:#334155;resize:vertical;box-sizing:border-box}
+.kat-check-row{display:flex;align-items:flex-start;gap:.45rem;font-size:.77rem;color:#334155;margin:.6rem 0 .5rem;cursor:pointer}
+.kat-check-row input{margin-top:.15rem;accent-color:#166534;width:16px;height:16px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -628,7 +642,37 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.7';
+const APP_VER = 'v1.10';
+
+
+function gbrConfirmModal(title, message, okLabel = 'Ya, Lanjutkan') {
+  return new Promise((resolve) => {
+    const old = document.getElementById('gbrConfirmOv');
+    if (old) old.remove();
+    const ov = document.createElement('div');
+    ov.id = 'gbrConfirmOv';
+    ov.className = 'about-overlay';
+    ov.innerHTML = `
+      <div class="about-box" role="dialog" aria-modal="true" style="max-width:380px">
+        <div class="about-hdr" style="padding:14px 16px">
+          <span class="material-symbols-outlined" style="font-size:24px;color:#fde047">help</span>
+          <h3 style="margin:0;font-size:.96rem">${escapeHtml(title)}</h3>
+        </div>
+        <div class="about-body" style="padding:14px 16px">
+          <p style="margin:0;font-size:.82rem;color:#334155;line-height:1.5">${escapeHtml(message)}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.55rem">
+            <button type="button" id="gbrCfmCancel" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-weight:700;font-size:.84rem;cursor:pointer">Batal</button>
+            <button type="button" id="gbrCfmOk" class="about-close" style="margin:0">${escapeHtml(okLabel)}</button>
+          </div>
+        </div>
+      </div>`;
+    const done = (v) => { ov.remove(); resolve(v); };
+    ov.addEventListener('click', (e) => { if (e.target === ov) done(false); });
+    ov.querySelector('#gbrCfmCancel').onclick = () => done(false);
+    ov.querySelector('#gbrCfmOk').onclick = () => done(true);
+    document.body.appendChild(ov);
+  });
+}
 
 function openAboutModalGbr() {
   const old = document.getElementById('sdgAboutOverlay');
@@ -1335,6 +1379,22 @@ class App {
           </button>
         </div>
         <div class="admin-sec">
+          <h4><span class="material-symbols-outlined" style="font-size:17px">tune</span> Kelola Poin Kategori</h4>
+          <p style="font-size:.77rem;color:#475569;margin:0 0 .55rem;line-height:1.4">Sesuaikan <b>Poin Default</b> dan angka di belakang tanda <code>:</code> pada indikator. Gunakan <b>Terapkan Skala SD</b> untuk mengecilkan rentang menjadi proporsional (Positif <b>+2 s.d. +15</b>, Negatif <b>-1 s.d. -20</b>).</p>
+          <div class="kat-toolbar">
+            <button type="button" class="btn-adm-ghost" id="admLoadKatBtn"><span class="material-symbols-outlined" style="font-size:16px">refresh</span> Muat Kategori</button>
+            <button type="button" class="btn-modern" id="admPresetSdBtn" style="width:auto;padding:.48rem .85rem;font-size:.78rem"><span class="material-symbols-outlined" style="font-size:16px">auto_fix_high</span> Terapkan Skala SD</button>
+          </div>
+          <label class="kat-check-row">
+            <input type="checkbox" id="admResyncChk" checked />
+            <span>Sekaligus sinkronkan ulang kolom <b>poin</b> pada riwayat catatan (<code>Perilaku</code>) agar sesuai angka baru.</span>
+          </label>
+          <div id="admKatList" class="kat-list"><div style="font-size:.78rem;color:#64748b;padding:.5rem 0">Klik <b>Muat Kategori</b> untuk menampilkan daftar kategori.</div></div>
+          <div id="admKatSaveWrap" style="display:none;margin-top:.65rem">
+            <button type="button" class="btn-modern" id="admSaveKatBtn" style="width:100%;padding:.62rem 1rem;font-size:.86rem"><span class="material-symbols-outlined" style="font-size:18px">save</span> Simpan Perubahan Poin</button>
+          </div>
+        </div>
+        <div class="admin-sec">
           <h4><span class="material-symbols-outlined" style="font-size:17px">image</span> Kop Surat Cetak (Kop_URL)</h4>
           <div class="admin-row">
             <input type="url" id="admKopInp" class="admin-input" placeholder="https://... (PNG/JPG atau link Drive)" value="${escapeHtml((sum && sum.kopUrl) || '')}" />
@@ -1346,6 +1406,94 @@ class App {
           <span style="font-size:.72rem;color:#94a3b8">GEMBIRA ${APP_VER}</span>
         </div>`;
       card.querySelector('#admLogoutBtn').onclick = () => { this._adminToken = ''; renderLogin(); };
+
+      const katListEl = card.querySelector('#admKatList');
+      const katSaveWrap = card.querySelector('#admKatSaveWrap');
+      const resyncChk = card.querySelector('#admResyncChk');
+      let loadedKat = [];
+      const renderKatList = (list) => {
+        loadedKat = Array.isArray(list) ? list : [];
+        if (!loadedKat.length) {
+          katListEl.innerHTML = '<div style="font-size:.78rem;color:#64748b;padding:.5rem 0">Belum ada data kategori.</div>';
+          katSaveWrap.style.display = 'none';
+          return;
+        }
+        katListEl.innerHTML = loadedKat.map(k => {
+          const isPos = String(k.jenis).toLowerCase() === 'positif';
+          return `<div class="kat-card" data-kid="${escapeHtml(k.id)}">
+            <div class="kat-card-hdr">
+              <div style="display:flex;align-items:center;gap:.4rem;min-width:0">
+                <span class="kat-badge ${isPos ? 'pos' : 'neg'}">${isPos ? 'Positif' : 'Negatif'}</span>
+                <strong style="font-size:.82rem;color:#0f172a">${escapeHtml(k.id)}. ${escapeHtml(k.nama_kategori)}</strong>
+              </div>
+              <label class="kat-def-wrap">Default <input type="number" class="kat-def-inp" data-kdef="${escapeHtml(k.id)}" value="${escapeHtml(String(k.poin_default))}" min="-999" max="999" /></label>
+            </div>
+            <textarea class="kat-ind-inp" data-kind="${escapeHtml(k.id)}" aria-label="Indikator ${escapeHtml(k.nama_kategori)}">${escapeHtml(k.indikator || '')}</textarea>
+          </div>`;
+        }).join('');
+        katSaveWrap.style.display = 'block';
+      };
+      const loadKat = async (silent) => {
+        if (!silent) katListEl.innerHTML = '<div style="font-size:.78rem;color:#64748b;padding:.5rem 0">Memuat kategori...</div>';
+        try {
+          const r = await this._adminPost('admin_get_kategori');
+          if (!r.ok) { if (!silent) showToast(r.error || 'Gagal memuat kategori.', 'error'); return; }
+          renderKatList(r.kategori);
+        } catch (err) {
+          if (!silent) showToast(err.message || 'Gagal memuat kategori.', 'error');
+        }
+      };
+      card.querySelector('#admLoadKatBtn').onclick = () => loadKat(false);
+      card.querySelector('#admPresetSdBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const doResync = !!(resyncChk && resyncChk.checked);
+        const ok = await gbrConfirmModal('Terapkan Skala SD?', doResync
+          ? 'Poin semua 14 kategori akan diperkecil (Positif +2 s.d. +15, Negatif -1 s.d. -20) sekaligus menyinkronkan ulang poin di riwayat Perilaku. Lanjutkan?'
+          : 'Poin semua 14 kategori akan diperkecil (Positif +2 s.d. +15, Negatif -1 s.d. -20) tanpa mengubah riwayat lama. Lanjutkan?',
+          'Terapkan');
+        if (!ok) return;
+        const b = e.currentTarget; this._adminBusy = true; setLoading(b, true, 'Menerapkan...');
+        try {
+          const r = await this._adminPost('admin_apply_preset_sd', { resync_perilaku: doResync });
+          if (!r.ok) return showToast(r.error || 'Gagal menerapkan skala SD.', 'error');
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          const si = r.syncInfo || {};
+          const msg = doResync
+            ? `Skala SD aktif! ${si.updatedRows || 0} dari ${si.totalRows || 0} riwayat diperbarui.`
+            : 'Skala SD aktif di tab Kategori.';
+          showToast(msg, 'success');
+          renderPanel(r.summary);
+        } catch (err) { showToast(err.message || 'Gagal menerapkan.', 'error'); }
+        finally { this._adminBusy = false; setLoading(b, false); }
+      };
+      card.querySelector('#admSaveKatBtn').onclick = async (e) => {
+        if (this._adminBusy || !loadedKat.length) return;
+        const doResync = !!(resyncChk && resyncChk.checked);
+        const items = loadedKat.map(k => {
+          const defEl = card.querySelector(`[data-kdef="${k.id}"]`);
+          const indEl = card.querySelector(`[data-kind="${k.id}"]`);
+          return {
+            id: k.id,
+            poin_default: defEl ? Number(defEl.value) : k.poin_default,
+            indikator: indEl ? indEl.value.trim() : k.indikator
+          };
+        });
+        const b = e.currentTarget; this._adminBusy = true; setLoading(b, true, 'Menyimpan...');
+        try {
+          const r = await this._adminPost('admin_update_kategori', { items, resync_perilaku: doResync });
+          if (!r.ok) return showToast(r.error || 'Gagal menyimpan kategori.', 'error');
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          const si = r.syncInfo || {};
+          const msg = doResync
+            ? `Tersimpan! ${r.changedKat || 0} kategori & ${si.updatedRows || 0} riwayat diperbarui.`
+            : `Tersimpan! ${r.changedKat || 0} kategori diperbarui.`;
+          showToast(msg, 'success');
+          renderPanel(r.summary);
+        } catch (err) { showToast(err.message || 'Gagal menyimpan.', 'error'); }
+        finally { this._adminBusy = false; setLoading(b, false); }
+      };
+      loadKat(true);
+
       card.querySelector('#admSyncBtn').onclick = async (e) => {
         if (this._adminBusy) return;
         const b = e.currentTarget; this._adminBusy = true; b.disabled = true;
@@ -2167,11 +2315,36 @@ class LaporanTab {
     this._mode = 'kelas'; this._selectedKelas = ''; this._selectedSiswa = null;
   }
   _dispose() { this._loadGuard.abort(); this._siswaGuard.abort(); }
+  _readCachedKelas() {
+    try {
+      const raw = localStorage.getItem(LSKeys.BOOTSTRAP);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.data && Array.isArray(p.data.kelas) && p.data.kelas.length) return p.data.kelas;
+      }
+    } catch (_) {}
+    return [];
+  }
   async init() {
     if (this._loaded) return;
-    await this._loadKelas();
-    this._render();
     this._loaded = true;
+    const cached = this._readCachedKelas();
+    if (cached.length) {
+      this.kelas = cached;
+      this._render();
+      // Refresh daftar kelas di belakang layar tanpa membuat layar blank
+      this._loadKelas().then(() => {
+        const nowKey = (this.kelas || []).join('|');
+        const oldKey = cached.join('|');
+        if (this.kelas.length && nowKey !== oldKey) this._render();
+      }).catch(() => {});
+    } else {
+      // Tetap render kerangka & form segera supaya tidak pernah blank putih
+      this.kelas = [];
+      this._render();
+      await this._loadKelas();
+      if (this.kelas.length) this._render();
+    }
   }
   async _loadKelas() {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -2516,12 +2689,17 @@ if (document.readyState === 'loading') {
 
 })();
 
-/* ==================== CUSTOM DATE PICKER (GEMBIRA v1.5) ==================== */
+/* ==================== CUSTOM DATE PICKER (GEMBIRA v1.9 — Self-Contained) ==================== */
 const GbrDatePicker = (() => {
   const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const BLN_P = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
   const pad = n => String(n).padStart(2, '0');
   const toYMD = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const localTodayYMD = () => {
+    const n = new Date();
+    return toYMD(n.getFullYear(), n.getMonth(), n.getDate());
+  };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtID = ymd => {
     const p = String(ymd || '').split('-').map(Number);
     if (p.length !== 3 || !p[0]) return 'Pilih tanggal';
@@ -2540,7 +2718,7 @@ const GbrDatePicker = (() => {
   function open(input, trigger) {
     const root = ensure();
     const card = root.querySelector('.gbr-dp-card');
-    const today = todayYMD();
+    const today = localTodayYMD();
     const maxYmd = input.getAttribute('max') || '';
     const minYmd = input.getAttribute('min') || '';
     const curVal = input.value || today;
@@ -2550,7 +2728,8 @@ const GbrDatePicker = (() => {
 
     const pick = ymd => {
       input.value = ymd;
-      trigger.querySelector('.dp-txt').textContent = fmtID(ymd);
+      const txtEl = trigger.querySelector('.dp-txt');
+      if (txtEl) txtEl.textContent = fmtID(ymd);
       input.dispatchEvent(new Event('change', { bubbles: true }));
       root.classList.remove('show');
     };
@@ -2599,21 +2778,25 @@ const GbrDatePicker = (() => {
     root.classList.add('show');
   }
   function enhance(scope = document) {
+    if (!scope || !scope.querySelectorAll) return;
     scope.querySelectorAll('input[type="date"]').forEach(inp => {
-      if (inp.dataset.gbrDp) return;
-      inp.dataset.gbrDp = '1';
-      inp.type = 'hidden';
+      if (inp.dataset.gbrDp || !inp.parentNode) return;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'gbr-dp-trigger';
-      btn.innerHTML = `<span class="dp-txt">${escapeHtml(fmtID(inp.value))}</span><span class="material-symbols-outlined">calendar_month</span>`;
+      btn.innerHTML = `<span class="dp-txt">${esc(fmtID(inp.value))}</span><span class="material-symbols-outlined">calendar_month</span>`;
       btn.onclick = () => open(inp, btn);
       inp.parentNode.insertBefore(btn, inp.nextSibling);
+      inp.dataset.gbrDp = '1';
+      inp.type = 'hidden';
     });
   }
-  const mo = new MutationObserver(() => enhance(document));
-  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
-  else document.addEventListener('DOMContentLoaded', () => { enhance(document); mo.observe(document.body, { childList: true, subtree: true }); });
+  const start = () => {
+    enhance(document);
+    if (document.body) new MutationObserver(() => enhance(document)).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
   return { enhance, open };
 })();
 </script>
