@@ -1,5 +1,5 @@
-// Service Worker — gembira-v1.20 (SD Negeri 1 Godegan)
-const CACHE_NAME = 'gembira-v1.20';
+// Service Worker — gembira-v1.24 (SD Negeri 1 Godegan)
+const CACHE_NAME = 'gembira-v1.24';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

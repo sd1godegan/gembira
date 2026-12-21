@@ -101,13 +101,13 @@ input,textarea,select{font-family:inherit}
 .app-header{background:var(--surface);padding:.75rem 1.1rem;padding-top:calc(.75rem + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-shrink:0;z-index:10;gap:.5rem}
 .app-header .head-left{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1}
 .app-header h1{font-size:clamp(.95rem,2.8vw,1.05rem);font-weight:800;color:var(--primary);line-height:1.1}
-.app-header .head-sub{font-size:.7rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;margin-top:.1rem}
+.app-header .head-sub{font-size:.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;margin-top:.1rem}
 .header-logo{position:relative;width:clamp(28px,4vw,36px);height:clamp(28px,4vw,36px);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--primary-light);flex-shrink:0}
 .header-logo .material-symbols-outlined{font-size:clamp(16px,2.5vw,22px);color:var(--primary)}
 .header-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px;background:#fff;z-index:2}
 .btn-icon{background:transparent;border:none;color:var(--text-muted);padding:.5rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:var(--transition);flex-shrink:0;min-width:44px;min-height:44px;touch-action:manipulation}
 .btn-icon:hover{background:var(--negative-bg);color:var(--negative)}
-@media(max-width:480px){.app-header{padding:.7rem .9rem;padding-top:calc(.7rem + env(safe-area-inset-top))}.app-header h1{font-size:.95rem}.app-header .head-sub{font-size:.65rem;max-width:140px}.header-logo{width:30px;height:30px}}
+@media(max-width:480px){.app-header{padding:.7rem .9rem;padding-top:calc(.7rem + env(safe-area-inset-top))}.app-header h1{font-size:.95rem}.app-header .head-sub{font-size:.68rem;max-width:none}.header-logo{width:30px;height:30px}}
 
 .main-content{flex:1;overflow-y:auto;padding:1rem;padding-bottom:calc(90px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 @media(max-width:480px){.main-content{padding:.85rem;padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
@@ -162,18 +162,58 @@ input,textarea,select{font-family:inherit}
 
 .activity-section{background:var(--surface);border-radius:var(--radius-sm);padding:1rem .9rem;border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:1rem}
 .activity-section .section-title{font-weight:600;font-size:.9rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
-.activity-item{display:flex;align-items:flex-start;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--border);min-width:0}
-.activity-item:last-child{border-bottom:none}
-.activity-item .activity-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;margin-top:2px}
+.activity-item{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--border);min-width:0}
+.activity-item:last-child{border-bottom:none;padding-bottom:.25rem}
+.activity-item .activity-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.activity-item .activity-icon .material-symbols-outlined{font-size:18px}
 .activity-item .activity-icon.positif{background:var(--positive-bg);color:var(--positive)}
 .activity-item .activity-icon.negatif{background:var(--negative-bg);color:var(--negative)}
-.activity-item .activity-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
-.activity-item .activity-content .activity-text{font-size:.82rem;line-height:1.35;word-wrap:break-word;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.activity-item .activity-content .activity-text strong{font-weight:600}
-.activity-item .activity-content .activity-time{font-size:.68rem;color:var(--text-muted)}
-.activity-item .activity-poin{font-weight:700;font-size:.82rem;flex-shrink:0;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
-.activity-item .activity-poin.positif{color:var(--positive)}
-.activity-item .activity-poin.negatif{color:var(--negative)}
+.activity-item .activity-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:.16rem}
+.activity-item .activity-content .activity-name{font-size:.84rem;font-weight:700;color:var(--text,#0f172a);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-item .activity-content .activity-text{font-size:.78rem;line-height:1.35;color:#475569;word-wrap:break-word;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.activity-item .activity-content .activity-time{font-size:.69rem;color:var(--text-muted);margin-top:.04rem}
+.activity-item .activity-poin{font-weight:800;font-size:.78rem;flex-shrink:0;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:44px;text-align:center;padding:.24rem .5rem;border-radius:999px;line-height:1.2}
+.activity-item .activity-poin.positif{color:var(--positive);background:var(--positive-bg)}
+.activity-item .activity-poin.negatif{color:var(--negative);background:var(--negative-bg)}
+.btn-riwayat-link{width:100%;margin-top:.8rem;min-height:42px;border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;font-weight:700;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;transition:background .15s}
+.btn-riwayat-link:active{background:#dcfce7}
+/* === GEMBIRA v1.24: 2-step Catat + Uniform Pills + Compact Laporan === */
+.catat-choice-grid{display:grid;grid-template-columns:1fr;gap:.85rem;margin:.35rem 0 1rem}
+.catat-choice-card{display:flex;align-items:center;gap:.9rem;padding:1.05rem 1rem;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition:transform .12s,box-shadow .15s,border-color .15s;box-shadow:var(--shadow-sm);width:100%}
+.catat-choice-card:active{transform:scale(.99)}
+.catat-choice-card.pos{border-color:#86efac;background:linear-gradient(135deg,#f0fdf4,#ffffff)}
+.catat-choice-card.neg{border-color:#fecaca;background:linear-gradient(135deg,#fef2f2,#ffffff)}
+.catat-choice-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.catat-choice-card.pos .catat-choice-icon{background:#dcfce7;color:#15803d}
+.catat-choice-card.neg .catat-choice-icon{background:#fee2e2;color:#b91c1c}
+.catat-choice-icon .material-symbols-outlined{font-size:26px}
+.catat-choice-body{flex:1;min-width:0}
+.catat-choice-title{font-size:.98rem;font-weight:800;line-height:1.2;margin-bottom:.2rem}
+.catat-choice-card.pos .catat-choice-title{color:#14532d}
+.catat-choice-card.neg .catat-choice-title{color:#991b1b}
+.catat-choice-desc{font-size:.78rem;color:#475569;line-height:1.35}
+.catat-choice-arrow{color:#94a3b8;flex-shrink:0}
+.catat-pencatat-inline{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.76rem;color:var(--text-muted);padding:.35rem .5rem;text-align:center}
+.catat-banner{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .85rem;border-radius:12px;margin-bottom:.75rem;border:1px solid transparent}
+.catat-banner.pos{background:#f0fdf4;border-color:#86efac;color:#14532d}
+.catat-banner.neg{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.catat-banner-left{display:flex;align-items:center;gap:.5rem;min-width:0}
+.catat-banner-left .material-symbols-outlined{font-size:22px;flex-shrink:0}
+.catat-banner-title{font-size:.88rem;font-weight:800;line-height:1.2}
+.catat-banner-sub{font-size:.7rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catat-switch-btn{border:1px solid rgba(15,23,42,.14);background:#fff;color:#334155;border-radius:9px;padding:.35rem .65rem;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:34px}
+.catat-form-compact .form-group{margin-bottom:.68rem}
+.catat-form-compact textarea#deskripsiInput{min-height:76px;resize:none}
+.rc-poin{padding:.18rem .5rem;border-radius:999px;min-width:40px;text-align:center;line-height:1.2}
+.rc-poin.positif{background:var(--positive-bg)}
+.rc-poin.negatif{background:var(--negative-bg)}
+#riwayatListWrap{padding-bottom:.9rem}
+.laporan-dates{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:.55rem;min-width:0}
+.laporan-dates > div{min-width:0}
+.btn-print-soft{background:#f0fdf4!important;color:#166534!important;border:1px solid #bbf7d0!important;box-shadow:none!important}
+.btn-print-ready{background:var(--primary)!important;color:#fff!important;border:none!important}
+@media(min-width:600px){.catat-choice-grid{grid-template-columns:1fr 1fr}}
+
 
 /* ==================== FORM ==================== */
 .section-title{font-weight:700;font-size:clamp(1rem,3vw,1.15rem);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
@@ -662,7 +702,7 @@ img,canvas{max-width:100%}
   .kat-check-row{font-size:.78rem;line-height:1.45;padding:.45rem .55rem;background:#f0fdf4;border:1px solid #dcfce7;border-radius:10px}
 }
 
-/* ========== VISUAL INDIKATOR EDITOR (GEMBIRA v1.20) ========== */
+/* ========== VISUAL INDIKATOR EDITOR (GEMBIRA v1.24) ========== */
 .kat-stage{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .6rem;display:flex;flex-direction:column;gap:.42rem}
 .kat-stage-hdr{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
 .kat-stage-lbl-wrap{display:flex;align-items:center;gap:.35rem;flex:1;min-width:140px}
@@ -691,7 +731,7 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.20';
+const APP_VER = 'v1.24';
 
 
 function gbrConfirmModal(title, message, okLabel = 'Ya, Lanjutkan') {
@@ -1021,7 +1061,7 @@ const Api = {
   dashboard:  (period, opts = {}) => Api.request('get_dashboard_data', { period }, { ...opts, cache: false }),
   riwayat:    (id, filter = {}, opts = {}) => Api.request('get_riwayat_siswa', { id_siswa: id, ...filter }, { ...opts, cache: false }),
   laporan:    (kelas, a, b, nonaktif = false, opts = {}) => Api.request('get_laporan_kelas', { kelas, tgl_mulai: a, tgl_sampai: b, include_nonaktif: nonaktif }, { ...opts, cache: false }),
-  addPerilaku:(data, opts = {}) => { ClientCache.invalidateWrite(); return Api.request('add_perilaku', data, { ...opts, cache: false }); }
+  addPerilaku:(data, opts = {}) => { ClientCache.invalidateWrite(); try { localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {} return Api.request('add_perilaku', data, { ...opts, cache: false }); }
 };
 
 /* ==================== CUSTOM SELECT ==================== */
@@ -1417,6 +1457,7 @@ class App {
           <h4><span class="material-symbols-outlined" style="font-size:17px">groups</span> Ringkasan Siswa Aktif</h4>
           <div class="admin-grid">${pills}</div>
           <div style="margin-top:.65rem;display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap">
+            <button type="button" class="btn-adm-ghost" id="admBackupBtn"><span class="material-symbols-outlined" style="font-size:17px">backup</span> Backup Data</button>
             <button type="button" class="btn-adm-ghost" id="admSyncBtn"><span class="material-symbols-outlined" style="font-size:17px">sync</span> Sync Cache</button>
           </div>
         </div>
@@ -1600,7 +1641,7 @@ class App {
         try {
           const r = await this._adminPost('admin_apply_preset_sd', { resync_perilaku: doResync });
           if (!r.ok) return showToast(r.error || 'Gagal menerapkan skala SD.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
           const si = r.syncInfo || {};
           const msg = doResync
             ? `Skala SD aktif! ${si.updatedRows || 0} dari ${si.totalRows || 0} riwayat diperbarui.`
@@ -1627,7 +1668,7 @@ class App {
         try {
           const r = await this._adminPost('admin_update_kategori', { items, resync_perilaku: doResync });
           if (!r.ok) return showToast(r.error || 'Gagal menyimpan kategori.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
           const si = r.syncInfo || {};
           const msg = doResync
             ? `Tersimpan! ${r.changedKat || 0} kategori & ${si.updatedRows || 0} riwayat diperbarui.`
@@ -1639,13 +1680,23 @@ class App {
       };
       loadKat(true);
 
+      card.querySelector('#admBackupBtn').onclick = async (e) => {
+        if (this._adminBusy) return;
+        const b = e.currentTarget; this._adminBusy = true; b.disabled = true;
+        try {
+          const r = await this._adminPost('admin_backup');
+          if (!r.ok) return showToast(r.error || 'Gagal membuat backup.', 'error');
+          showToast(r.message || ('Backup dibuat: ' + (r.sheet_name || '')), 'success');
+        } catch (err) { showToast(err.message || 'Gagal membuat backup.', 'error'); }
+        finally { this._adminBusy = false; b.disabled = false; }
+      };
       card.querySelector('#admSyncBtn').onclick = async (e) => {
         if (this._adminBusy) return;
         const b = e.currentTarget; this._adminBusy = true; b.disabled = true;
         try {
           const r = await this._adminPost('admin_sync');
           if (!r.ok) return showToast(r.error || 'Gagal sync.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
           showToast(r.message || 'Cache disegarkan.', 'success'); renderPanel(r.summary);
         } catch (err) { showToast(err.message || 'Gagal sync.', 'error'); }
         finally { this._adminBusy = false; b.disabled = false; }
@@ -1656,7 +1707,7 @@ class App {
         try {
           const r = await this._adminPost('admin_sync_siswa_7kaih');
           if (!r.ok) return showToast(r.error || 'Gagal sinkron dari 7KAIH.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
           showToast(`Selesai! +${r.added} baru, ${r.updated} diubah, ${r.markedNonAktif} non-aktif.`, 'success');
           renderPanel(r.summary);
         } catch (err) { showToast(err.message || 'Gagal sinkron.', 'error'); }
@@ -1751,10 +1802,18 @@ class App {
 class DashboardTab {
   constructor(el) { this.el = el; this.period = 'month'; this.chart = null; this._cache = {}; this._guard = new SeqGuard(); this._active = true; }
   init() {
+    this._active = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem('gbr_dash_all_v1') || 'null');
+      if (saved && saved.data && Date.now() - (saved.ts || 0) < 300000) {
+        ['today','week','month','all'].forEach(k => { if (saved.data[k]) this._cache[k] = saved.data[k]; });
+        this._allLoadedAt = saved.ts || 0;
+      }
+    } catch (_) {}
     this.el.innerHTML = `
-      <div class="greeting-section"><h2>👋 Selamat datang di Dashboard</h2><p>Ringkasan aktivitas perilaku siswa SDN 1 Godegan</p></div>
+      <div class="greeting-section"><h2 style="display:flex;align-items:center;gap:.45rem"><span class="material-symbols-outlined" style="color:var(--primary)">waving_hand</span> Selamat datang di Dashboard</h2><p>Ringkasan aktivitas perilaku siswa SDN 1 Godegan</p></div>
       <div class="filter-period">
-        <span class="filter-label">📅 Periode:</span>
+        <span class="filter-label" style="display:inline-flex;align-items:center;gap:.25rem"><span class="material-symbols-outlined" style="font-size:16px;color:var(--primary)">calendar_today</span> Periode:</span>
         <button class="filter-btn" data-period="today">Hari Ini</button>
         <button class="filter-btn" data-period="week">Minggu Ini</button>
         <button class="filter-btn active" data-period="month">Bulan Ini</button>
@@ -1777,11 +1836,15 @@ class DashboardTab {
       <div class="activity-section">
         <div class="section-title"><span class="material-symbols-outlined" style="color:var(--primary)">schedule</span> Aktivitas Terbaru</div>
         <div id="recentActivities"><div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span></div></div>
-      </div>
-      <button class="btn-modern" id="btnKeRiwayat"><span class="material-symbols-outlined">arrow_forward</span> Lihat Semua Riwayat</button>`;
+        <button type="button" class="btn-riwayat-link" id="btnKeRiwayat">Lihat Semua Riwayat <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></button>
+      </div>`;
     $$('.filter-btn', this.el).forEach(b => b.onclick = () => {
       $$('.filter-btn', this.el).forEach(x => x.classList.toggle('active', x === b));
       this.period = b.dataset.period;
+      if (this._cache[this.period]) {
+        this._render(this._cache[this.period]);
+        if (this._allLoadedAt && (Date.now() - this._allLoadedAt) < 120000) return;
+      }
       this.refresh();
     });
     $('#btnKeRiwayat', this.el).onclick = () => $('[data-tab="riwayat"]').click();
@@ -1790,19 +1853,37 @@ class DashboardTab {
   _dispose() { this._active = false; this._guard.abort(); if (this.chart) { try { this.chart.destroy(); } catch (_) {} this.chart = null; } }
   _isActive() { return this._active && this.el.classList.contains('active'); }
   async refresh() {
-    if (this._cache[this.period]) this._render(this._cache[this.period]);
+    const statsGrid = this.el.querySelector('.stats-grid');
+    if (this._cache[this.period]) {
+      this._render(this._cache[this.period]);
+    } else if (statsGrid) {
+      statsGrid.style.opacity = '0.55';
+    }
     const { seq, signal } = this._guard.next();
     try {
-      const res = await Api.dashboard(this.period, { signal, retries: 1 });
+      const res = await Api.dashboard('all_periods', { signal, retries: 1 });
       if (!this._guard.isCurrent(seq)) return;
       if (!this._isActive()) return;
       const d = res?.data || res;
-      if (d && typeof d === 'object' && !d.error) { this._cache[this.period] = d; this._render(d); }
-      else { this._renderError(); }
+      if (d && typeof d === 'object' && !d.error) {
+        if (d.today && d.week && d.month && d.all) {
+          ['today','week','month','all'].forEach(k => { this._cache[k] = d[k]; });
+          this._allLoadedAt = Date.now();
+          try { localStorage.setItem('gbr_dash_all_v1', JSON.stringify({ ts: this._allLoadedAt, data: d })); } catch (_) {}
+          this._render(this._cache[this.period]);
+        } else {
+          this._cache[this.period] = d;
+          this._render(d);
+        }
+      } else {
+        if (!this._cache[this.period]) this._renderError();
+      }
     } catch (err) {
       if (err.name === 'AbortError') return;
       if (!this._guard.isCurrent(seq)) return;
       if (!this._cache[this.period]) this._renderError();
+    } finally {
+      if (statsGrid) statsGrid.style.opacity = '';
     }
   }
   _renderError() {
@@ -1877,7 +1958,8 @@ class DashboardTab {
       const jenis = a.jenis === 'positif' ? 'positif' : 'negatif';
       const icon = jenis === 'positif' ? 'thumb_up' : 'thumb_down';
       const sign = a.poin > 0 ? '+' : '';
-      return `<div class="activity-item"><div class="activity-icon ${jenis}"><span class="material-symbols-outlined">${icon}</span></div><div class="activity-content"><div class="activity-text"><strong>${escapeHtml(a.nama)}</strong> — ${escapeHtml(a.deskripsi)}</div><div class="activity-time">${escapeHtml(a.waktu)} • Kelas ${escapeHtml(a.kelas)}</div></div><div class="activity-poin ${jenis}">${sign}${a.poin}</div></div>`;
+      const waktuId = String(a.waktu || '').replace(/\bDec\b/g,'Des').replace(/\bMay\b/g,'Mei').replace(/\bAug\b/g,'Agu').replace(/\bOct\b/g,'Okt');
+      return `<div class="activity-item"><div class="activity-icon ${jenis}"><span class="material-symbols-outlined">${icon}</span></div><div class="activity-content"><div class="activity-name">${escapeHtml(a.nama)}</div><div class="activity-text">${escapeHtml(a.deskripsi)}</div><div class="activity-time">${escapeHtml(waktuId)} • Kelas ${escapeHtml(a.kelas)}</div></div><div class="activity-poin ${jenis}">${sign}${a.poin}</div></div>`;
     }).join('');
   }
 }
@@ -1888,17 +1970,14 @@ class CatatTab {
     this.el = el; this.guru = guru;
     this.kategori = []; this.kelas = []; this.siswaAll = [];
     this.selectedKategori = null; this.pilihanTahap1 = null; this.pilihanTahap2 = null;
-    this.poinFinal = 0;
+    this.poinFinal = 0; this._selectedJenis = null;
     this._kelasGuard = new SeqGuard(); this._saving = false; this._deskripsiManual = false;
   }
   async init() {
     this.el.innerHTML = `<div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span><p>Memuat formulir...</p></div>`;
     await this._loadFormData();
     this._render();
-    const guruKelas = this.guru?.kelas;
-    if (guruKelas && this.kelas.map(String).includes(String(guruKelas))) {
-      setTimeout(() => { this.csKelas.setValue(String(guruKelas), `Kelas ${guruKelas}`); this._onKelas(String(guruKelas)); }, 100);
-    }
+    /* kelas default otomatis diterapkan saat masuk Langkah 2 */
   }
   async _loadFormData() {
     const cached = this._loadBootstrapCache();
@@ -1982,65 +2061,108 @@ class CatatTab {
       if (jl.includes('kelas') || jl.includes('wali')) jabatanLine = `${jabatanLine} ${g.kelas}`.trim();
       else jabatanLine = `${jabatanLine} Kelas ${g.kelas}`.trim();
     }
+    const guruMeta = `${escapeHtml(g.nama || '')}${jabatanLine ? ' · ' + escapeHtml(jabatanLine) : ''}`;
+
+    if (!this._selectedJenis) {
+      this.el.innerHTML = `
+        <h2 class="section-title" style="display:flex;align-items:center;gap:.45rem"><span class="material-symbols-outlined" style="color:var(--primary)">edit_note</span> Catat Perilaku</h2>
+        <p style="font-size:.82rem;color:#64748b;margin:-.25rem 0 .85rem;line-height:1.4">Pilih jenis catatan terlebih dahulu agar kategori dan tombol simpan langsung sesuai.</p>
+        <div class="catat-choice-grid">
+          <button type="button" class="catat-choice-card pos" id="pickPositif">
+            <span class="catat-choice-icon"><span class="material-symbols-outlined">thumb_up</span></span>
+            <span class="catat-choice-body">
+              <div class="catat-choice-title">Catat Positif / Prestasi</div>
+              <div class="catat-choice-desc">Apresiasi, membantu teman, juara, atau keteladanan siswa.</div>
+            </span>
+            <span class="material-symbols-outlined catat-choice-arrow">chevron_right</span>
+          </button>
+          <button type="button" class="catat-choice-card neg" id="pickNegatif">
+            <span class="catat-choice-icon"><span class="material-symbols-outlined">warning</span></span>
+            <span class="catat-choice-body">
+              <div class="catat-choice-title">Catat Perlu Pembinaan</div>
+              <div class="catat-choice-desc">Pelanggaran disiplin, etika, atau perilaku yang perlu didampingi.</div>
+            </span>
+            <span class="material-symbols-outlined catat-choice-arrow">chevron_right</span>
+          </button>
+        </div>
+        <div class="catat-pencatat-inline"><span class="material-symbols-outlined" style="font-size:16px">badge</span><span>Pencatat: ${guruMeta}</span></div>`;
+      $('#pickPositif').onclick = () => { this._selectedJenis = 'Positif'; this._resetKategoriState(); this._render(); };
+      $('#pickNegatif').onclick = () => { this._selectedJenis = 'Negatif'; this._resetKategoriState(); this._render(); };
+      return;
+    }
+
+    const isPos = this._selectedJenis === 'Positif';
+    const bannerCls = isPos ? 'pos' : 'neg';
+    const bannerIcon = isPos ? 'thumb_up' : 'warning';
+    const bannerTitle = isPos ? 'Catat Positif / Prestasi' : 'Catat Perlu Pembinaan';
+    const saveLabel = isPos ? 'Simpan Catatan Positif' : 'Simpan Catatan Pembinaan';
+    const saveStyle = isPos ? 'margin-top:.7rem' : 'margin-top:.7rem;background:#b91c1c';
+    const kelasDefault = g.kelas && this.kelas.map(String).includes(String(g.kelas)) ? String(g.kelas) : '';
+
     this.el.innerHTML = `
-      <h2 class="section-title">📝 Formulir Pencatatan</h2>
-      <div class="form-group"><label>Guru / Pencatat</label>
-        <div class="pencatat-box"><span class="material-symbols-outlined">badge</span><div class="pb-info"><div class="pb-nama">${escapeHtml(g.nama || '')}</div><div class="pb-jabatan">${escapeHtml(jabatanLine || g.id || '')}</div></div></div>
-      </div>
-      <div class="form-group">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
-          <label style="margin:0">Kelas</label>
-          <div id="kelasRetryWrap" style="display:${this.kelas.length ? 'none' : 'flex'}">
-            <button type="button" class="retry-mini" id="btnRetryKelas"><span class="material-symbols-outlined">refresh</span> Muat Ulang</button>
+      <div class="catat-form-compact">
+        <div class="catat-banner ${bannerCls}">
+          <div class="catat-banner-left">
+            <span class="material-symbols-outlined">${bannerIcon}</span>
+            <div style="min-width:0">
+              <div class="catat-banner-title">${bannerTitle}</div>
+              <div class="catat-banner-sub">${guruMeta}</div>
+            </div>
           </div>
+          <button type="button" class="catat-switch-btn" id="btnGantiJenis">Ganti</button>
         </div>
-        <div id="csKelasWrap"></div>
-      </div>
-      <div class="form-group"><label>Siswa</label><div id="csSiswaWrap"></div></div>
-      <div class="form-group"><label>Jenis Perilaku</label>
-        <div class="radio-card-group">
-          <label class="radio-card selected-positif" id="lblPos"><input type="radio" name="jenis" value="Positif" checked><span class="material-symbols-outlined">thumb_up</span> Positif</label>
-          <label class="radio-card" id="lblNeg"><input type="radio" name="jenis" value="Negatif"><span class="material-symbols-outlined">thumb_down</span> Negatif</label>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+            <label style="margin:0">Kelas</label>
+            <div id="kelasRetryWrap" style="display:${this.kelas.length ? 'none' : 'flex'}">
+              <button type="button" class="retry-mini" id="btnRetryKelas"><span class="material-symbols-outlined">refresh</span> Muat Ulang</button>
+            </div>
+          </div>
+          <div id="csKelasWrap"></div>
         </div>
-      </div>
-      <div class="form-group"><label>Kategori</label>
-        <button type="button" class="kat-trigger" id="katTrigger">
-          <span class="kat-icon material-symbols-outlined">category</span>
-          <span class="kat-text">
-            <span class="kat-placeholder" id="katPlaceholder">-- Pilih Kategori --</span>
-            <span class="kat-label" id="katLabel" style="display:none"></span>
-            <span class="kat-meta" id="katMeta" style="display:none"></span>
-          </span>
-          <span class="kat-poin" id="katPoin">0</span>
-          <span class="material-symbols-outlined cs-chevron">expand_more</span>
-        </button>
-      </div>
-      <div class="form-group" id="tahap1Wrap" style="display:none"><label id="tahap1Label">Tingkat</label><div class="tingkat-list" id="tahap1List"></div></div>
-      <div class="form-group" id="tahap2Wrap" style="display:none"><label id="tahap2Label">Frekuensi</label><div class="tingkat-list" id="tahap2List"></div></div>
-      <div class="form-group" id="poinWrap" style="display:none">
-        <label>Poin yang Diberikan</label>
-        <input type="number" id="poinInput" value="0" step="1" readonly style="font-weight:800;color:var(--primary);background:var(--primary-light);font-size:1.15rem;text-align:center">
-      </div>
-      <div class="form-group"><label>Deskripsi / Kronologi</label><textarea id="deskripsiInput" placeholder="Jelaskan apa yang terjadi..." rows="3"></textarea></div>
-      <div class="form-group"><label>Tanggal Kejadian</label><input type="date" id="tanggalInput" value="${todayYMD()}" max="${todayYMD()}"></div>
-      <button class="btn-modern" id="btnSimpan" style="margin-top:.8rem"><span class="material-symbols-outlined">save</span> Simpan Catatan</button>`;
-    this.csKelas = new CustomSelect('csKelasWrap', { placeholder: this.kelas.length ? '-- Pilih Kelas --' : '-- Kelas belum tersedia --', onChange: v => this._onKelas(v) });
-    this.csKelas.setOptions(this.kelas.map(k => ({ value: k, label: `Kelas ${k}` })), this.kelas.length ? '-- Pilih Kelas --' : '-- Kelas belum tersedia --');
+        <div class="form-group"><label>Siswa</label><div id="csSiswaWrap"></div></div>
+        <div class="form-group"><label>Kategori</label>
+          <button type="button" class="kat-trigger" id="katTrigger">
+            <span class="kat-icon material-symbols-outlined">category</span>
+            <span class="kat-text">
+              <span class="kat-placeholder" id="katPlaceholder">Pilih kategori</span>
+              <span class="kat-label" id="katLabel" style="display:none"></span>
+              <span class="kat-meta" id="katMeta" style="display:none"></span>
+            </span>
+            <span class="kat-poin" id="katPoin">0</span>
+            <span class="material-symbols-outlined cs-chevron">expand_more</span>
+          </button>
+        </div>
+        <div class="form-group" id="tahap1Wrap" style="display:none"><label id="tahap1Label">Tingkat</label><div class="tingkat-list" id="tahap1List"></div></div>
+        <div class="form-group" id="tahap2Wrap" style="display:none"><label id="tahap2Label">Frekuensi</label><div class="tingkat-list" id="tahap2List"></div></div>
+        <div class="form-group" id="poinWrap" style="display:none">
+          <label>Poin yang Diberikan</label>
+          <input type="number" id="poinInput" value="0" step="1" readonly style="font-weight:800;color:var(--primary);background:var(--primary-light);font-size:1.15rem;text-align:center">
+        </div>
+        <div class="form-group"><label>Deskripsi / Kronologi</label><textarea id="deskripsiInput" placeholder="Jelaskan apa yang terjadi..." rows="2"></textarea></div>
+        <div class="form-group"><label>Tanggal Kejadian</label><input type="date" id="tanggalInput" value="${todayYMD()}" max="${todayYMD()}"></div>
+        <button class="btn-modern" id="btnSimpan" style="${saveStyle}"><span class="material-symbols-outlined">save</span> ${saveLabel}</button>
+      </div>`;
+
+    $('#btnGantiJenis').onclick = () => { this._selectedJenis = null; this._resetKategoriState(); this._render(); };
+    this.csKelas = new CustomSelect('csKelasWrap', { placeholder: this.kelas.length ? 'Pilih kelas' : 'Kelas belum tersedia', onChange: v => this._onKelas(v) });
+    this.csKelas.setOptions(this.kelas.map(k => ({ value: k, label: `Kelas ${k}` })), this.kelas.length ? 'Pilih kelas' : 'Kelas belum tersedia');
     const btnRetry = $('#btnRetryKelas'); if (btnRetry) btnRetry.onclick = () => this._retryLoadFormData();
-    this.csSiswa = new CustomSelect('csSiswaWrap', { placeholder: '-- Pilih Kelas Dulu --', searchable: true });
+    this.csSiswa = new CustomSelect('csSiswaWrap', { placeholder: 'Pilih kelas dulu', searchable: true });
     this.csSiswa.disable();
     if (!this.catSheet) this.catSheet = new CategorySheet({ onSelect: (kat) => this._applyKategori(kat) });
     $('#katTrigger').onclick = () => this._openKatSheet();
-    $$('input[name="jenis"]', this.el).forEach(r => r.onchange = e => {
-      $('#lblPos').className = 'radio-card';
-      $('#lblNeg').className = 'radio-card';
-      if (e.target.value === 'Positif') $('#lblPos').classList.add('selected-positif');
-      else $('#lblNeg').classList.add('selected-negatif');
-      this._resetKategoriState();
-    });
     const deskEl = $('#deskripsiInput');
     deskEl.addEventListener('input', () => { this._deskripsiManual = deskEl.value.trim().length > 0; });
     $('#btnSimpan').onclick = () => this._save();
+    if (kelasDefault) {
+      setTimeout(() => {
+        if (this.csKelas) {
+          this.csKelas.setValue(kelasDefault, `Kelas ${kelasDefault}`);
+          this._onKelas(kelasDefault);
+        }
+      }, 40);
+    }
   }
   _dispose() { this._kelasGuard.abort(); }
   _resetKategoriState() {
@@ -2050,7 +2172,7 @@ class CatatTab {
     if (w1) w1.style.display = 'none'; if (w2) w2.style.display = 'none'; if (wp) wp.style.display = 'none';
   }
   _openKatSheet() {
-    const jenis = $('input[name="jenis"]:checked', this.el)?.value || 'Positif';
+    const jenis = this._selectedJenis || 'Positif';
     this.catSheet.open(this.kategori, jenis, this.selectedKategori?.id ?? null);
   }
   _applyKategori(kat) {
@@ -2183,14 +2305,14 @@ class CatatTab {
     try {
       const res = await Api.addPerilaku({
         id_siswa, tanggal: $('#tanggalInput').value,
-        jenis: $('input[name="jenis"]:checked', this.el).value,
+        jenis: this._selectedJenis || 'Positif',
         id_kategori: parseInt(this.selectedKategori.id), deskripsi,
         pilihan_tahap1: this.pilihanTahap1 || '', pilihan_tahap2: this.pilihanTahap2 || '',
         poin: this.poinFinal, id_guru
       }, { retries: 1 });
       if (res?.error) throw new Error(res.error);
       showToast('Catatan berhasil disimpan.', 'success');
-      this.csSiswa.setValue('', '-- Pilih Siswa --');
+      this.csSiswa.setValue('', 'Pilih siswa');
       this._resetKategoriState();
       $('#deskripsiInput').value = ''; this._deskripsiManual = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2247,7 +2369,7 @@ class RiwayatTab {
   }
   _renderShell() {
     this.el.innerHTML = `
-      <h2 class="section-title">📋 Riwayat Siswa</h2>
+      <h2 class="section-title" style="display:flex;align-items:center;gap:.45rem"><span class="material-symbols-outlined" style="color:var(--primary)">history</span> Riwayat Siswa</h2>
       <div class="search-bar">
         <input type="text" id="cariInput" class="input-modern" placeholder="Ketik Nama Siswa..." autocomplete="off">
         <button class="btn-modern" id="btnCari" style="width:auto;padding:0 1rem" aria-label="Cari"><span class="material-symbols-outlined">search</span></button>
@@ -2384,7 +2506,7 @@ class RiwayatTab {
       if (btnCetak) {
         btnCetak.onclick = () => {
           if (App._instance && this.siswaAktif) {
-            App._instance._tabs.laporan.setIndividu({ id: this.siswaAktif.id, nama: this.siswaAktif.nama, kelas: this.siswaAktif.kelas });
+            App._instance._tabs.laporan.setIndividu({ id: this.siswaAktif.id, nama: this.siswaAktif.nama, kelas: this.siswaAktif.kelas }, { autoLoadAll: true });
             $('[data-tab="laporan"]')?.click();
           }
         };
@@ -2508,10 +2630,11 @@ class LaporanTab {
       }
     } catch (_) {}
   }
-  setIndividu(siswa) {
+  setIndividu(siswa, opts) {
     this._mode = 'siswa';
     this._selectedSiswa = siswa;
     this._selectedKelas = String(siswa.kelas);
+    this._autoLoadAll = !!(opts && opts.autoLoadAll);
   }
   _render() {
     const toggle = `
@@ -2521,7 +2644,7 @@ class LaporanTab {
       </div>`;
     const form = this._mode === 'kelas' ? this._formKelas() : this._formSiswa();
     this.el.innerHTML = `
-      <h2 class="section-title no-print">🖨️ Cetak Laporan</h2>
+      <h2 class="section-title no-print" style="display:flex;align-items:center;gap:.45rem"><span class="material-symbols-outlined" style="color:var(--primary)">print</span> Cetak Laporan</h2>
       ${toggle}
       ${form}
       <div id="lapOutput"></div>`;
@@ -2548,11 +2671,13 @@ class LaporanTab {
           </div>
           <div id="lapKelasWrap"></div>
         </div>
-        <div><label>Dari Tanggal</label><input type="date" id="lapMulai" value="${firstOfMonthYMD()}"></div>
-        <div><label>Sampai Tanggal</label><input type="date" id="lapSampai" value="${todayYMD()}"></div>
+        <div class="laporan-dates">
+          <div><label>Dari Tanggal</label><input type="date" id="lapMulai" value="${firstOfMonthYMD()}"></div>
+          <div><label>Sampai Tanggal</label><input type="date" id="lapSampai" value="${todayYMD()}"></div>
+        </div>
         <div class="full"><label class="laporan-check"><input type="checkbox" id="lapNonaktif"><span>Tampilkan siswa non-aktif</span></label></div>
         <button class="btn-modern full" id="btnLihat"><span class="material-symbols-outlined">visibility</span> Tampilkan Laporan</button>
-        <button class="btn-modern full" id="btnPrint" style="background:var(--positive)"><span class="material-symbols-outlined">print</span> Cetak / Simpan PDF</button>
+        <button class="btn-modern full btn-print-soft" id="btnPrint"><span class="material-symbols-outlined">print</span> Cetak / Simpan PDF</button>
       </div>`;
   }
   _formSiswa() {
@@ -2560,10 +2685,12 @@ class LaporanTab {
       <div class="laporan-control no-print">
         <div class="full"><label>Pilih Kelas</label><div id="lapKelasWrap2"></div></div>
         <div class="full"><label>Pilih Siswa</label><div id="lapSiswaWrap"></div></div>
-        <div><label>Dari Tanggal</label><input type="date" id="lapMulai2" value="${firstOfMonthYMD()}"></div>
-        <div><label>Sampai Tanggal</label><input type="date" id="lapSampai2" value="${todayYMD()}"></div>
+        <div class="laporan-dates">
+          <div><label>Dari Tanggal</label><input type="date" id="lapMulai2" value="${firstOfMonthYMD()}"></div>
+          <div><label>Sampai Tanggal</label><input type="date" id="lapSampai2" value="${todayYMD()}"></div>
+        </div>
         <button class="btn-modern full" id="btnLihat2"><span class="material-symbols-outlined">visibility</span> Tampilkan Laporan</button>
-        <button class="btn-modern full" id="btnPrint2" style="background:var(--positive)"><span class="material-symbols-outlined">print</span> Cetak / Simpan PDF</button>
+        <button class="btn-modern full btn-print-soft" id="btnPrint2"><span class="material-symbols-outlined">print</span> Cetak / Simpan PDF</button>
       </div>`;
   }
   _setupKelasMode() {
@@ -2594,6 +2721,7 @@ class LaporanTab {
       if (!this._loadGuard.isCurrent(seq)) return;
       if (res?.error) throw new Error(res.error);
       this._renderKelasReport(res);
+      const bp = $('#btnPrint'); if (bp) { bp.classList.remove('btn-print-soft'); bp.classList.add('btn-print-ready'); }
     } catch (err) {
       if (err.name === 'AbortError') return;
       if (!this._loadGuard.isCurrent(seq)) return;
@@ -2653,17 +2781,25 @@ class LaporanTab {
       </div>`;
   }
   _setupSiswaMode() {
-    this.csKelasSiswa = new CustomSelect('lapKelasWrap2', { placeholder: '-- Pilih Kelas --', onChange: v => this._onKelasSiswaChange(v) });
+    this.csKelasSiswa = new CustomSelect('lapKelasWrap2', { placeholder: 'Pilih kelas', onChange: v => this._onKelasSiswaChange(v) });
     this.csKelasSiswa.setOptions(this.kelas.map(k => ({ value: k, label: `Kelas ${k}` })));
-    this.csSiswa = new CustomSelect('lapSiswaWrap', { placeholder: '-- Pilih Kelas Dulu --', searchable: true });
+    this.csSiswa = new CustomSelect('lapSiswaWrap', { placeholder: 'Pilih kelas dulu', searchable: true });
     this.csSiswa.disable();
     $('#btnLihat2').onclick = () => this._loadSiswaReport();
     $('#btnPrint2').onclick = () => window.print();
     if (this._selectedSiswa) {
       const s = this._selectedSiswa;
+      const shouldAutoAll = !!this._autoLoadAll;
+      this._autoLoadAll = false;
       this.csKelasSiswa.setValue(String(s.kelas), `Kelas ${s.kelas}`);
       this._onKelasSiswaChange(String(s.kelas)).then(() => {
         if (this.csSiswa) this.csSiswa.setValue(s.id, s.nama);
+        if (shouldAutoAll) {
+          const m2 = $('#lapMulai2'); const s2 = $('#lapSampai2');
+          if (m2) { m2.value = ''; m2.dispatchEvent(new Event('change')); }
+          if (s2) { s2.value = ''; s2.dispatchEvent(new Event('change')); }
+          this._loadSiswaReport({ allHistory: true });
+        }
       });
     }
   }
@@ -2695,7 +2831,7 @@ class LaporanTab {
       this.csSiswa.setOptions([], '-- Gagal memuat --');
     }
   }
-  async _loadSiswaReport() {
+  async _loadSiswaReport(opts) {
     const siswaId = this.csSiswa.getValue();
     if (!siswaId) return showToast('Pilih siswa dulu.', 'error');
     const siswaNama = this.csSiswa.valueEl?.textContent?.trim() || 'Siswa';
@@ -2703,7 +2839,8 @@ class LaporanTab {
     const out = $('#lapOutput'); const btn = $('#btnLihat2');
     setLoading(btn, true, 'Memuat...');
     out.innerHTML = `<div class="empty-state"><span class="material-symbols-outlined spinner-dark" style="animation:spin 1s linear infinite">progress_activity</span><p>Menyiapkan laporan...</p></div>`;
-    const filter = { tgl_mulai: $('#lapMulai2').value, tgl_sampai: $('#lapSampai2').value };
+    const allHistory = !!(opts && opts.allHistory);
+    const filter = allHistory ? { tgl_mulai: '', tgl_sampai: '' } : { tgl_mulai: $('#lapMulai2').value, tgl_sampai: $('#lapSampai2').value };
     try {
       const [riwayatRes, ttdRes] = await Promise.all([
         Api.riwayat(siswaId, filter, { signal, retries: 1 }),
@@ -2713,6 +2850,8 @@ class LaporanTab {
       const list = normalizeList(riwayatRes, 'data');
       const ttd = ttdRes?.ttd || {};
       this._renderSiswaReport({ id: siswaId, nama: siswaNama, kelas: this._selectedKelas }, list, ttd, filter);
+      const bp2 = $('#btnPrint2'); if (bp2) { bp2.classList.remove('btn-print-soft'); bp2.classList.add('btn-print-ready'); }
+      if (allHistory) setTimeout(() => { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
     } catch (err) {
       if (err.name === 'AbortError') return;
       if (!this._loadGuard.isCurrent(seq)) return;
@@ -2734,11 +2873,11 @@ class LaporanTab {
     const totalPoin = list.reduce((s, r) => s + (r.poin || 0), 0);
     const poinColor = totalPoin >= 0 ? 'var(--positive)' : 'var(--negative)';
     out.innerHTML = `
-      <div class="print-header">${_buildPrintKop_('LAPORAN PERILAKU INDIVIDU', `Periode: ${fmtLong(filter.tgl_mulai)} s.d. ${fmtLong(filter.tgl_sampai)}`, '')}</div>
+      <div class="print-header">${_buildPrintKop_('LAPORAN PERILAKU INDIVIDU', `Periode: ${(filter.tgl_mulai && filter.tgl_sampai) ? (fmtLong(filter.tgl_mulai) + ' s.d. ' + fmtLong(filter.tgl_sampai)) : (filter.tgl_mulai ? 'Sejak ' + fmtLong(filter.tgl_mulai) : (filter.tgl_sampai ? 's.d. ' + fmtLong(filter.tgl_sampai) : 'Semua Riwayat'))}`, '')}</div>
       <div class="lap-siswa-info">
         <div class="lap-info-row"><span>Nama</span><strong>${escapeHtml(siswa.nama)}</strong></div>
         <div class="lap-info-row"><span>Kelas</span><strong>${escapeHtml(siswa.kelas)}</strong></div>
-        <div class="lap-info-row"><span>Periode</span><strong>${fmtLong(filter.tgl_mulai)} s.d. ${fmtLong(filter.tgl_sampai)}</strong></div>
+        <div class="lap-info-row"><span>Periode</span><strong>${(filter.tgl_mulai && filter.tgl_sampai) ? (fmtLong(filter.tgl_mulai) + ' s.d. ' + fmtLong(filter.tgl_sampai)) : (filter.tgl_mulai ? 'Sejak ' + fmtLong(filter.tgl_mulai) : (filter.tgl_sampai ? 's.d. ' + fmtLong(filter.tgl_sampai) : 'Semua Riwayat'))}</strong></div>
       </div>
       <div class="laporan-summary no-print">
         <div><span class="val" style="color:var(--positive)">${totalPos}</span><span class="lbl">Positif</span></div>
