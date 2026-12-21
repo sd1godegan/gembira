@@ -177,22 +177,21 @@ input,textarea,select{font-family:inherit}
 .activity-item .activity-poin.negatif{color:var(--negative);background:var(--negative-bg)}
 .btn-riwayat-link{width:100%;margin-top:.8rem;min-height:42px;border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;font-weight:700;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;transition:background .15s}
 .btn-riwayat-link:active{background:#dcfce7}
-/* === GEMBIRA v1.24: 2-step Catat + Uniform Pills + Compact Laporan === */
-.catat-choice-grid{display:grid;grid-template-columns:1fr;gap:.85rem;margin:.35rem 0 1rem}
-.catat-choice-card{display:flex;align-items:center;gap:.9rem;padding:1.05rem 1rem;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition:transform .12s,box-shadow .15s,border-color .15s;box-shadow:var(--shadow-sm);width:100%}
-.catat-choice-card:active{transform:scale(.99)}
-.catat-choice-card.pos{border-color:#86efac;background:linear-gradient(135deg,#f0fdf4,#ffffff)}
-.catat-choice-card.neg{border-color:#fecaca;background:linear-gradient(135deg,#fef2f2,#ffffff)}
-.catat-choice-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* === GEMBIRA v1.25: 2-step Catat + Uniform Pills + Compact Laporan === */
+.catat-choice-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin:.5rem 0 1.1rem}
+.catat-choice-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1.8rem 1.25rem;border-radius:20px;border:2px solid var(--border);background:var(--surface);cursor:pointer;text-align:center;transition:transform .12s,box-shadow .15s,border-color .15s;box-shadow:var(--shadow-sm);width:100%}
+.catat-choice-card:active{transform:scale(.98)}
+.catat-choice-card.pos{border-color:#86efac;background:linear-gradient(180deg,#f0fdf4,#ffffff)}
+.catat-choice-card.neg{border-color:#fecaca;background:linear-gradient(180deg,#fef2f2,#ffffff)}
+.catat-choice-icon{width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .catat-choice-card.pos .catat-choice-icon{background:#dcfce7;color:#15803d}
 .catat-choice-card.neg .catat-choice-icon{background:#fee2e2;color:#b91c1c}
-.catat-choice-icon .material-symbols-outlined{font-size:26px}
-.catat-choice-body{flex:1;min-width:0}
-.catat-choice-title{font-size:.98rem;font-weight:800;line-height:1.2;margin-bottom:.2rem}
+.catat-choice-icon .material-symbols-outlined{font-size:48px;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 48}
+.catat-choice-body{display:flex;flex-direction:column;align-items:center;min-width:0}
+.catat-choice-title{font-size:1.08rem;font-weight:800;line-height:1.25;margin-bottom:.25rem}
 .catat-choice-card.pos .catat-choice-title{color:#14532d}
 .catat-choice-card.neg .catat-choice-title{color:#991b1b}
-.catat-choice-desc{font-size:.78rem;color:#475569;line-height:1.35}
-.catat-choice-arrow{color:#94a3b8;flex-shrink:0}
+.catat-choice-desc{font-size:.82rem;color:#475569;line-height:1.4;max-width:280px}
 .catat-pencatat-inline{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.76rem;color:var(--text-muted);padding:.35rem .5rem;text-align:center}
 .catat-banner{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .85rem;border-radius:12px;margin-bottom:.75rem;border:1px solid transparent}
 .catat-banner.pos{background:#f0fdf4;border-color:#86efac;color:#14532d}
@@ -702,7 +701,7 @@ img,canvas{max-width:100%}
   .kat-check-row{font-size:.78rem;line-height:1.45;padding:.45rem .55rem;background:#f0fdf4;border:1px solid #dcfce7;border-radius:10px}
 }
 
-/* ========== VISUAL INDIKATOR EDITOR (GEMBIRA v1.24) ========== */
+/* ========== VISUAL INDIKATOR EDITOR (GEMBIRA v1.25) ========== */
 .kat-stage{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.55rem .6rem;display:flex;flex-direction:column;gap:.42rem}
 .kat-stage-hdr{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
 .kat-stage-lbl-wrap{display:flex;align-items:center;gap:.35rem;flex:1;min-width:140px}
@@ -731,7 +730,7 @@ img,canvas{max-width:100%}
 (function(){
 
 /* ==================== KONFIG ==================== */
-const APP_VER = 'v1.24';
+const APP_VER = 'v1.25';
 
 
 function gbrConfirmModal(title, message, okLabel = 'Ya, Lanjutkan') {
@@ -1061,7 +1060,7 @@ const Api = {
   dashboard:  (period, opts = {}) => Api.request('get_dashboard_data', { period }, { ...opts, cache: false }),
   riwayat:    (id, filter = {}, opts = {}) => Api.request('get_riwayat_siswa', { id_siswa: id, ...filter }, { ...opts, cache: false }),
   laporan:    (kelas, a, b, nonaktif = false, opts = {}) => Api.request('get_laporan_kelas', { kelas, tgl_mulai: a, tgl_sampai: b, include_nonaktif: nonaktif }, { ...opts, cache: false }),
-  addPerilaku:(data, opts = {}) => { ClientCache.invalidateWrite(); try { localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {} return Api.request('add_perilaku', data, { ...opts, cache: false }); }
+  addPerilaku:(data, opts = {}) => { ClientCache.invalidateWrite(); try { localStorage.removeItem('gbr_dash_all_v2'); } catch (_) {} return Api.request('add_perilaku', data, { ...opts, cache: false }); }
 };
 
 /* ==================== CUSTOM SELECT ==================== */
@@ -1641,7 +1640,7 @@ class App {
         try {
           const r = await this._adminPost('admin_apply_preset_sd', { resync_perilaku: doResync });
           if (!r.ok) return showToast(r.error || 'Gagal menerapkan skala SD.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v2'); } catch (_) {}
           const si = r.syncInfo || {};
           const msg = doResync
             ? `Skala SD aktif! ${si.updatedRows || 0} dari ${si.totalRows || 0} riwayat diperbarui.`
@@ -1668,7 +1667,7 @@ class App {
         try {
           const r = await this._adminPost('admin_update_kategori', { items, resync_perilaku: doResync });
           if (!r.ok) return showToast(r.error || 'Gagal menyimpan kategori.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v2'); } catch (_) {}
           const si = r.syncInfo || {};
           const msg = doResync
             ? `Tersimpan! ${r.changedKat || 0} kategori & ${si.updatedRows || 0} riwayat diperbarui.`
@@ -1696,7 +1695,7 @@ class App {
         try {
           const r = await this._adminPost('admin_sync');
           if (!r.ok) return showToast(r.error || 'Gagal sync.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v2'); } catch (_) {}
           showToast(r.message || 'Cache disegarkan.', 'success'); renderPanel(r.summary);
         } catch (err) { showToast(err.message || 'Gagal sync.', 'error'); }
         finally { this._adminBusy = false; b.disabled = false; }
@@ -1707,7 +1706,7 @@ class App {
         try {
           const r = await this._adminPost('admin_sync_siswa_7kaih');
           if (!r.ok) return showToast(r.error || 'Gagal sinkron dari 7KAIH.', 'error');
-          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v1'); } catch (_) {}
+          ClientCache.clear(); try { localStorage.removeItem(LSKeys.BOOTSTRAP); localStorage.removeItem('gbr_dash_all_v2'); } catch (_) {}
           showToast(`Selesai! +${r.added} baru, ${r.updated} diubah, ${r.markedNonAktif} non-aktif.`, 'success');
           renderPanel(r.summary);
         } catch (err) { showToast(err.message || 'Gagal sinkron.', 'error'); }
@@ -1804,9 +1803,9 @@ class DashboardTab {
   init() {
     this._active = true;
     try {
-      const saved = JSON.parse(localStorage.getItem('gbr_dash_all_v1') || 'null');
+      const saved = JSON.parse(localStorage.getItem('gbr_dash_all_v2') || 'null');
       if (saved && saved.data && Date.now() - (saved.ts || 0) < 300000) {
-        ['today','week','month','all'].forEach(k => { if (saved.data[k]) this._cache[k] = saved.data[k]; });
+        ['today','week','month','all'].forEach(k => { const v = saved.data[k]; if (v) this._cache[k] = (v.data && typeof v.data === 'object') ? v.data : v; });
         this._allLoadedAt = saved.ts || 0;
       }
     } catch (_) {}
@@ -1867,13 +1866,19 @@ class DashboardTab {
       const d = res?.data || res;
       if (d && typeof d === 'object' && !d.error) {
         if (d.today && d.week && d.month && d.all) {
-          ['today','week','month','all'].forEach(k => { this._cache[k] = d[k]; });
+          const clean = {};
+          ['today','week','month','all'].forEach(k => {
+            const v = d[k];
+            clean[k] = (v && v.data && typeof v.data === 'object') ? v.data : v;
+            this._cache[k] = clean[k];
+          });
           this._allLoadedAt = Date.now();
-          try { localStorage.setItem('gbr_dash_all_v1', JSON.stringify({ ts: this._allLoadedAt, data: d })); } catch (_) {}
+          try { localStorage.setItem('gbr_dash_all_v2', JSON.stringify({ ts: this._allLoadedAt, data: clean })); } catch (_) {}
           this._render(this._cache[this.period]);
         } else {
-          this._cache[this.period] = d;
-          this._render(d);
+          const single = (d.data && typeof d.data === 'object') ? d.data : d;
+          this._cache[this.period] = single;
+          this._render(single);
         }
       } else {
         if (!this._cache[this.period]) this._renderError();
@@ -2074,15 +2079,13 @@ class CatatTab {
               <div class="catat-choice-title">Catat Positif / Prestasi</div>
               <div class="catat-choice-desc">Apresiasi, membantu teman, juara, atau keteladanan siswa.</div>
             </span>
-            <span class="material-symbols-outlined catat-choice-arrow">chevron_right</span>
           </button>
           <button type="button" class="catat-choice-card neg" id="pickNegatif">
-            <span class="catat-choice-icon"><span class="material-symbols-outlined">warning</span></span>
+            <span class="catat-choice-icon"><span class="material-symbols-outlined">thumb_down</span></span>
             <span class="catat-choice-body">
               <div class="catat-choice-title">Catat Perlu Pembinaan</div>
               <div class="catat-choice-desc">Pelanggaran disiplin, etika, atau perilaku yang perlu didampingi.</div>
             </span>
-            <span class="material-symbols-outlined catat-choice-arrow">chevron_right</span>
           </button>
         </div>
         <div class="catat-pencatat-inline"><span class="material-symbols-outlined" style="font-size:16px">badge</span><span>Pencatat: ${guruMeta}</span></div>`;
@@ -2093,7 +2096,7 @@ class CatatTab {
 
     const isPos = this._selectedJenis === 'Positif';
     const bannerCls = isPos ? 'pos' : 'neg';
-    const bannerIcon = isPos ? 'thumb_up' : 'warning';
+    const bannerIcon = isPos ? 'thumb_up' : 'thumb_down';
     const bannerTitle = isPos ? 'Catat Positif / Prestasi' : 'Catat Perlu Pembinaan';
     const saveLabel = isPos ? 'Simpan Catatan Positif' : 'Simpan Catatan Pembinaan';
     const saveStyle = isPos ? 'margin-top:.7rem' : 'margin-top:.7rem;background:#b91c1c';
@@ -2246,6 +2249,7 @@ class CatatTab {
   }
   _updateKatTriggerUI() {
     const trigger = $('#katTrigger'); const ph = $('#katPlaceholder'); const lbl = $('#katLabel'); const meta = $('#katMeta'); const poin = $('#katPoin');
+    if (!trigger || !ph || !lbl || !meta || !poin) return;
     const kat = this.selectedKategori;
     if (!kat) {
       trigger.classList.remove('active');
